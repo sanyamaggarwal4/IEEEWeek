@@ -7,7 +7,7 @@ interface ProtectedRouteProps {
 }
 
 const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
-    const { session, loading } = useAuth();
+    const { session, isGuest, loading } = useAuth();
 
     if (loading) {
         return (
@@ -17,7 +17,7 @@ const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
         );
     }
 
-    if (!session) {
+    if (!session && !isGuest) {
         return <Navigate to="/login" replace />;
     }
 

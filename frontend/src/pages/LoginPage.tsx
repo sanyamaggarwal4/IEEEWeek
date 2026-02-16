@@ -1,9 +1,10 @@
 import { useAuth } from '../context/AuthContext';
-import { Navigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
 import './LoginPage.css';
 
 const LoginPage = () => {
-    const { session, loading, signInWithGoogle } = useAuth();
+    const { session, isGuest, loading, signInWithGoogle, signInAsGuest } = useAuth();
+    const navigate = useNavigate();
 
     if (loading) {
         return (
@@ -13,9 +14,14 @@ const LoginPage = () => {
         );
     }
 
-    if (session) {
+    if (session || isGuest) {
         return <Navigate to="/upload" replace />;
     }
+
+    const handleGuestLogin = () => {
+        signInAsGuest();
+        navigate('/upload');
+    };
 
     return (
         <div className="login-page">
@@ -34,8 +40,17 @@ const LoginPage = () => {
                     </svg>
                     Continue with Google
                 </button>
+
+                <div className="login-divider">
+                    <span>or</span>
+                </div>
+
+                <button className="guest-btn" onClick={handleGuestLogin}>
+                    👤 Continue as Guest
+                </button>
+
                 <p className="login-footer">
-                    No account needed — just sign in with Google.
+                    Guest mode is local-only — dashboards won't be saved to your account.
                 </p>
             </div>
         </div>
